@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ameyya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #1a1a1a;
+        }
+
+        .book-container {
+            perspective: 1500px;
+        }
+
+        .book {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transition: transform 1s;
+            transform-style: preserve-3d;
+        }
+
+        /* Efek buka buku */
+        .book:hover {
+            transform: translateX(50%);
+        }
+
+        .cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #1e293b; /* Warna Cover */
+            transform-origin: left;
+            transition: transform 1s;
+            transform-style: preserve-3d;
+            z-index: 2;
+            border-radius: 4px 15px 15px 4px;
+            box-shadow: inset 5px 0 10px rgba(0,0,0,0.5);
+        }
+
+        .book:hover .cover {
+            transform: rotateY(-160deg);
+        }
+
+        .page {
+            position: absolute;
+            width: 95%;
+            height: 96%;
+            top: 2%;
+            right: 0;
+            background: #fff;
+            z-index: 1;
+            border-radius: 0 10px 10px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.1);
+            overflow: hidden; /* Tambahan agar video tidak keluar batas */
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 4px 15px 15px 4px;
+        }
+
+        .back {
+            background: #f1f5f9;
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+
+        /* Tambahan untuk Video */
+        #videoArea {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden">
+
+    <div class="book-container">
+        <div class="book" id="myBook">
+            
+            <div class="cover shadow-2xl">
+                <div class="front flex flex-col items-center justify-center border-l-8 border-slate-900">
+                    <div class="text-white text-center p-6">
+                        <div class="w-20 h-1 bg-amber-400 mx-auto mb-4"></div>
+                        <h2 class="text-xs tracking-[0.3em] uppercase opacity-70 mb-2">A Special Story of</h2>
+                        <h1 class="text-3xl font-serif italic text-amber-100">Ameyya</h1>
+                        <h1 class="text-3xl font-serif italic text-amber-100">19<sup>th</sup> Birthday</h1>
+                        <div class="mt-4 px-4">
+                            <img src="foto.jpeg" class="w-full max-w-[200px] h-48 object-cover rounded-xl border-2 border-amber-200/50 shadow-lg mx-auto"></div>
+                        <p class="mt-12 text-[10px] text-slate-400 uppercase tracking-widest">Sentuh untuk Buka</p>
+                    </div>
+                </div>
+                
+                <div class="back flex flex-col items-center justify-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-slate-200 mb-4 overflow-hidden shadow-inner flex items-center justify-center">
+                        <span class="text-4xl">🎁</span> 
+                    </div>
+                    <h3 class="font-bold text-slate-800">For You</h3>
+                    <p class="text-[10px] text-slate-500 italic mt-2 px-4">"Setiap detik adalah cerita, dan kebersamaan kita adalah bagian favoritku."</p>
+                </div>
+            </div>
+
+            <div class="page shadow-lg">
+                <!-- Area Teks (Akan disembunyikan setelah klik) -->
+                <div id="textArea" class="text-center">
+                    <h2 class="font-['Dancing_Script'] text-3xl text-slate-800 mb-4">Haii Ameyya,</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Selamat merayakan bertambahnya usia. Semoga segala doa yang kamu langitkan segera menemukan jalan untuk dikabulkan.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed italic">
+                        Dan semoga langkahmu selalu ditemani oleh takdir yang selalu bersahabat dan harapan yang tak pernah lelah berjalan.
+                    </p>
+                    
+                    <button onclick="launchCelebration()" class="mt-8 bg-slate-900 text-white text-xs py-2 px-4 rounded-full hover:bg-amber-600 transition-colors shadow-md">
+                        Buka ini 🎉
+                    </button>
+                </div>
+
+                <!-- Area Video (Akan muncul setelah klik) -->
+                <div id="videoArea">
+                    <video id="giftVideo" class="rounded-lg shadow-md w-full" controls>
+                        <!-- GANTI SUMBER VIDEO DI BAWAH INI -->
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                    <p class="mt-4 font-['Dancing_Script'] text-xl text-slate-800">Happy Birthday! ❤️</p>
+                    <button onclick="backToText()" class="mt-2 text-[10px] text-slate-400 underline uppercase tracking-widest">Tutup Video</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function launchCelebration() {
+            // Efek Konfeti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#fcd34d', '#1e293b', '#ffffff']
+            });
+
+            // Ganti Tampilan ke Video
+            document.getElementById('textArea').style.display = 'none';
+            const videoArea = document.getElementById('videoArea');
+            videoArea.style.display = 'flex';
+
+            // Putar Video Otomatis
+            const video = document.getElementById('giftVideo');
+            video.play();
+        }
+
+        function backToText() {
+            // Kembali ke tampilan teks
+            document.getElementById('textArea').style.display = 'block';
+            document.getElementById('videoArea').style.display = 'none';
+            
+            // Hentikan video
+            const video = document.getElementById('giftVideo');
+            video.pause();
+        }
+    </script>
+</body>
+</html>
